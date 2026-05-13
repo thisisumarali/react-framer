@@ -81,7 +81,7 @@ const Hero = () => {
                 </motion.p>
 
                 {/* Resume Button */}
-                <motion.a
+                {/* <motion.a
                   href="https://drive.google.com/file/d/1Qbs7sGUWGqwDvOetlSgk1uzwAfAvYlnf/view?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -91,7 +91,7 @@ const Hero = () => {
                   className="mb-4 rounded-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-blue-600 px-6 py-3 lg:px-8 lg:py-3 text-lg font-semibold text-white shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-cyan-400/40"
                 >
                   View Resume
-                </motion.a>
+                </motion.a> */}
               </div>
             </div>
 
