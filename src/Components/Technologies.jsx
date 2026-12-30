@@ -1,42 +1,65 @@
-import { motion } from "framer-motion";
-import { AiOutlineConsoleSql } from "react-icons/ai";
-import { FaNodeJs } from "react-icons/fa";
-import { RiReactjsFill, RiTailwindCssFill } from "react-icons/ri";
-import { SiExpress, SiMongodb, SiTypescript } from "react-icons/si";
-import { TbBrandNextjs } from "react-icons/tb";
-import { reveal } from "../lib/motion";
+import { useRef } from "react";
+import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "../lib/gsap";
 
 const TECHNOLOGIES = [
-  { name: "React", Icon: RiReactjsFill },
-  { name: "Next.js", Icon: TbBrandNextjs },
-  { name: "Node.js", Icon: FaNodeJs },
-  { name: "Express", Icon: SiExpress },
-  { name: "MongoDB", Icon: SiMongodb },
-  { name: "SQL", Icon: AiOutlineConsoleSql },
-  { name: "TypeScript", Icon: SiTypescript },
-  { name: "Tailwind CSS", Icon: RiTailwindCssFill },
+  "React",
+  "Next.js",
+  "Node.js",
+  "Express",
+  "MongoDB",
+  "SQL",
+  "TypeScript",
+  "Tailwind CSS",
 ];
+const COLORS = ["text-sun", "text-coral", "text-cream"];
+const COPIES = 4;
 
-const Technologies = () => (
-  <section id="technologies" className="shell py-20 lg:py-28">
-    <h2 className="heading">Technologies</h2>
+/** Endless ticker that speeds up while the visitor scrolls. */
+const Technologies = () => {
+  const root = useRef(null);
+  const track = useRef(null);
 
-    {/* 1px gaps over a line-coloured background draw the grid rules */}
-    <motion.ul
-      {...reveal()}
-      className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-4 lg:mt-14"
-    >
-      {TECHNOLOGIES.map(({ name, Icon }) => (
-        <li
-          key={name}
-          className="flex flex-col gap-8 bg-white p-5 transition-colors duration-200 hover:bg-accent hover:text-white sm:p-7 lg:gap-14"
-        >
-          <Icon aria-hidden="true" className="text-4xl lg:text-5xl" />
-          <span className="text-lg font-semibold tracking-tight">{name}</span>
-        </li>
-      ))}
-    </motion.ul>
-  </section>
-);
+  useGSAP(() => {
+    gsap.matchMedia().add(MOTION_OK, () => {
+      const loop = gsap.fromTo(
+        track.current,
+        { xPercent: -100 / COPIES },
+        { xPercent: 0, duration: 22, ease: "none", repeat: -1 },
+      );
+      ScrollTrigger.create({
+        trigger: root.current,
+        start: 0,
+        end: "max",
+        onUpdate: (self) => {
+          const boost = 1 + Math.min(5, Math.abs(self.getVelocity()) / 350);
+          gsap
+            .timeline({ overwrite: true })
+            .to(loop, { timeScale: boost, duration: 0.2, overwrite: true })
+            .to(loop, { timeScale: 1, duration: 1.2 });
+        },
+      });
+    });
+  });
+
+  return (
+    <section id="technologies" ref={root} className="overflow-hidden bg-ink py-7">
+      <h2 className="sr-only">Technologies</h2>
+      <div ref={track} className="flex w-max">
+        {Array.from({ length: COPIES }, (_, copy) => (
+          <ul key={copy} aria-hidden={copy > 0 || undefined} className="flex flex-none">
+            {TECHNOLOGIES.map((name, i) => (
+              <li
+                key={name}
+                className={`${COLORS[i % COLORS.length]} whitespace-nowrap pr-[0.7em] font-display text-[clamp(2.5rem,6vw,5.5rem)] uppercase leading-[1.15]`}
+              >
+                {name}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </section>
+  );
+};
 
 export default Technologies;
