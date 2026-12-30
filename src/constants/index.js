@@ -70,7 +70,15 @@ export const PROJECTS = [
 ];
 
 export const CONTACT = {
-  address: "Karachi, Pakistan ",
-  phoneNo: "+92-3110205791 ",
+  address: "Karachi, Pakistan",
+  phoneNo: "+92-3110205791",
   email: "thisisumaralii@gmail.com",
+};
+
+export const SOCIALS = {
+  linkedin: "https://www.linkedin.com/in/umerkhandev",
+  github: "https://github.com/thisisumarali/",
+  resume:
+    "https://drive.google.com/file/d/1Qbs7sGUWGqwDvOetlSgk1uzwAfAvYlnf/view?usp=sharing",
+  instagram: "https://www.instagram.com/umarkhhnn/",
 };

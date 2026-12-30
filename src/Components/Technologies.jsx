@@ -1,110 +1,42 @@
-import { RiReactjsFill, RiTailwindCssFill } from "react-icons/ri";
-import { TbBrandNextjs } from "react-icons/tb";
-import { SiExpress, SiMongodb } from "react-icons/si";
-import { DiNodejs } from "react-icons/di";
-import { AiOutlineConsoleSql } from "react-icons/ai";
-import { SiTypescript } from "react-icons/si";
-
 import { motion } from "framer-motion";
-const iconVariants = (duration) => ({
-  initial: { y: -10 },
-  animate: {
-    y: [10, -10],
-    transition: {
-      duration: duration,
-      ease: "linear",
-      repeat: Infinity,
-      repeatType: "reverse",
-    },
-  },
-});
-const Technologies = () => {
-  return (
-    <div className="border-b border-neutral-800 pb-24">
-      <motion.h2
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: -100 }}
-        transition={{ duration: 1.5 }}
-        className="my-20 text-center text-4xl"
-      >
-        Technologies
-      </motion.h2>
-      <motion.div
-        whileInView={{ opacity: 1, x: 0 }}
-        initial={{ opacity: 0, x: -100 }}
-        transition={{ duration: 1.5 }}
-        className="flex flex-wrap items-center justify-center gap-4"
-      >
-        <motion.div
-          variants={iconVariants(2.5)}
-          initial="initial"
-          animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
-        >
-          <RiReactjsFill className="text-7xl text-cyan-400 " />
-        </motion.div>
+import { AiOutlineConsoleSql } from "react-icons/ai";
+import { FaNodeJs } from "react-icons/fa";
+import { RiReactjsFill, RiTailwindCssFill } from "react-icons/ri";
+import { SiExpress, SiMongodb, SiTypescript } from "react-icons/si";
+import { TbBrandNextjs } from "react-icons/tb";
+import { reveal } from "../lib/motion";
 
-        <motion.div
-          variants={iconVariants(3)}
-          initial="initial"
-          animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
-        >
-          <TbBrandNextjs className="text-7xl " />
-        </motion.div>
+const TECHNOLOGIES = [
+  { name: "React", Icon: RiReactjsFill },
+  { name: "Next.js", Icon: TbBrandNextjs },
+  { name: "Node.js", Icon: FaNodeJs },
+  { name: "Express", Icon: SiExpress },
+  { name: "MongoDB", Icon: SiMongodb },
+  { name: "SQL", Icon: AiOutlineConsoleSql },
+  { name: "TypeScript", Icon: SiTypescript },
+  { name: "Tailwind CSS", Icon: RiTailwindCssFill },
+];
 
-        <motion.div
-          variants={iconVariants(4)}
-          initial="initial"
-          animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
-        >
-          <DiNodejs className="text-7xl text-green-600 " />
-        </motion.div>
-        <motion.div
-          variants={iconVariants(6)}
-          initial="initial"
-          animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
-        >
-          <SiExpress className="text-7xl text-white " />
-        </motion.div>
-        <motion.div
-          variants={iconVariants(5)}
-          initial="initial"
-          animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
-        >
-          <SiMongodb className="text-7xl text-green-500 " />
-        </motion.div>
-        <motion.div
-          variants={iconVariants(5)}
-          initial="initial"
-          animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
-        >
-          <AiOutlineConsoleSql className="text-7xl text-slate-400 " />
-        </motion.div>
+const Technologies = () => (
+  <section id="technologies" className="shell py-20 lg:py-28">
+    <h2 className="heading">Technologies</h2>
 
-        <motion.div
-          variants={iconVariants(2)}
-          initial="initial"
-          animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
+    {/* 1px gaps over a line-coloured background draw the grid rules */}
+    <motion.ul
+      {...reveal()}
+      className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-4 lg:mt-14"
+    >
+      {TECHNOLOGIES.map(({ name, Icon }) => (
+        <li
+          key={name}
+          className="flex flex-col gap-8 bg-white p-5 transition-colors duration-200 hover:bg-accent hover:text-white sm:p-7 lg:gap-14"
         >
-          <SiTypescript className="text-7xl text-sky-800 " />
-        </motion.div>
-        <motion.div
-          variants={iconVariants(2)}
-          initial="initial"
-          animate="animate"
-          className="rounded-2xl border-4 border-neutral-800 p-4"
-        >
-          <RiTailwindCssFill className="text-7xl text-blue-500 " />
-        </motion.div>
-      </motion.div>
-    </div>
-  );
-};
+          <Icon aria-hidden="true" className="text-4xl lg:text-5xl" />
+          <span className="text-lg font-semibold tracking-tight">{name}</span>
+        </li>
+      ))}
+    </motion.ul>
+  </section>
+);
 
 export default Technologies;
