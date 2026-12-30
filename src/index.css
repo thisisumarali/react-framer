@@ -5,42 +5,29 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 4.75rem;
   }
 
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-cream font-sans text-[17px] leading-relaxed text-ink antialiased;
   }
 
   ::selection {
-    @apply bg-accent text-white;
+    @apply bg-ink text-cream;
   }
 
   :focus-visible {
-    @apply outline outline-[3px] outline-offset-[3px] outline-accent;
+    @apply outline outline-[3px] outline-offset-[3px] outline-ink;
   }
 }
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+    @apply mx-auto w-[min(100%-40px,1280px)];
   }
 
   .heading {
-    @apply font-display text-4xl font-extrabold leading-none tracking-tight sm:text-5xl lg:text-6xl;
-    font-stretch: 112%;
-  }
-
-  .btn {
-    @apply inline-flex min-h-12 items-center justify-center rounded-lg border px-6 font-semibold transition-colors duration-200;
-  }
-
-  .btn-primary {
-    @apply border-accent bg-accent text-white hover:border-accent-dark hover:bg-accent-dark;
-  }
-
-  .btn-secondary {
-    @apply border-ink/25 bg-white text-ink hover:border-ink;
+    @apply font-display text-[clamp(3rem,8vw,7.5rem)] uppercase leading-[1.02];
   }
 }
 

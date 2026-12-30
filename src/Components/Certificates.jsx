@@ -1,7 +1,8 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import certificateImg from "../assets/certificates.jpg";
 import certificateImg2 from "../assets/ucertficate.jpg";
-import { reveal } from "../lib/motion";
+import { gsap, MOTION_OK, useGSAP } from "../lib/gsap";
+import SectionHeading from "./SectionHeading";
 
 const CERTIFICATES = [
   {
@@ -27,23 +28,40 @@ const CERTIFICATES = [
   },
 ];
 
-const Certificates = () => (
-  <section id="certificates" className="bg-paper py-20 lg:py-28">
-    <div className="shell">
-      <h2 className="heading">Certificates</h2>
+const Certificates = () => {
+  const grid = useRef(null);
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-14 lg:gap-8">
-        {CERTIFICATES.map((cert, i) => (
-          <motion.article
-            key={cert.title}
-            {...reveal(i * 0.08)}
-            className="flex flex-col overflow-hidden rounded-xl border border-line bg-white"
-          >
+  // Cards tip up into place, like papers being set on a desk.
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION_OK, () => {
+        gsap.from("article", {
+          y: 110,
+          rotationX: -28,
+          transformPerspective: 1000,
+          opacity: 0,
+          duration: 1.1,
+          ease: "expo.out",
+          stagger: 0.15,
+          scrollTrigger: { trigger: grid.current, start: "top 82%" },
+        });
+      });
+    },
+    { scope: grid },
+  );
+
+  return (
+    <section id="certificates" className="shell py-20 lg:py-28">
+      <SectionHeading>Certificates</SectionHeading>
+
+      <div ref={grid} className="mt-12 grid gap-10 md:grid-cols-2 md:gap-7">
+        {CERTIFICATES.map((cert) => (
+          <article key={cert.title}>
             <a
               href={cert.image}
               target="_blank"
               rel="noopener noreferrer"
-              className="block border-b border-line"
+              className="block border-2 border-ink bg-white p-4 transition-colors hover:bg-sun sm:p-5"
             >
               <img
                 src={cert.image}
@@ -51,30 +69,26 @@ const Certificates = () => (
                 width={cert.width}
                 height={cert.height}
                 loading="lazy"
-                className="aspect-[4/3] w-full object-contain p-5 sm:p-6"
+                className="aspect-[1.4] w-full object-contain"
               />
             </a>
-            <div className="flex flex-1 flex-col p-5 sm:p-6">
-              <h3 className="text-pretty text-xl font-semibold leading-snug tracking-tight">
-                {cert.title}
-              </h3>
-              <p className="mb-5 mt-2 text-muted">
-                {cert.issuer}, {cert.date}, {cert.length}
-              </p>
-              <a
-                href={cert.verify}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto self-start py-1 font-semibold text-accent underline-offset-4 hover:underline"
-              >
-                Verify certificate
-              </a>
-            </div>
-          </motion.article>
+            <h3 className="mt-5 text-pretty text-xl font-bold leading-snug">{cert.title}</h3>
+            <p className="mt-1">
+              {cert.issuer}, {cert.date}, {cert.length}
+            </p>
+            <a
+              href={cert.verify}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-block py-2 font-bold underline decoration-2 underline-offset-4 hover:decoration-4"
+            >
+              Verify certificate
+            </a>
+          </article>
         ))}
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default Certificates;

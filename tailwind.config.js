@@ -4,15 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#F4F6FA",
-        ink: "#0C1326",
-        muted: "#4D566B",
-        line: "#D6DCE8",
-        accent: { DEFAULT: "#2448D6", dark: "#1B37A8" },
+        cream: "#FBF1DE",
+        ink: "#16130F",
+        coral: "#F2503B",
+        sun: "#F5B324",
       },
       fontFamily: {
-        display: ['"Archivo Variable"', "system-ui", "sans-serif"],
-        sans: ['"Geist Variable"', "system-ui", "sans-serif"],
+        display: ["Anton", "Impact", "sans-serif"],
+        sans: ['"Hanken Grotesk Variable"', "system-ui", "sans-serif"],
       },
     },
   },

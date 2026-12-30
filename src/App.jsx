@@ -13,10 +13,10 @@ function App() {
       <Navbar />
       <main className="overflow-x-clip">
         <Hero />
-        <Certificates />
-        <Achievements />
         <Technologies />
         <Project />
+        <Achievements />
+        <Certificates />
         <Contact />
       </main>
     </MotionConfig>

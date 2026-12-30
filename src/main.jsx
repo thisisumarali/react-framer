@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/geist";
+import "@fontsource/anton/latin.css";
+import "@fontsource-variable/hanken-grotesk";
 import "./index.css";
 import App from "./App.jsx";
 
